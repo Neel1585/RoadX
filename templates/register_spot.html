@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Accident Spot | RoadX</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 75px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 80px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+            color: #ff6b00;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #ff6b00;
+        }
+
+        .hero {
+
+            padding-top: 120px;
+            padding-bottom: 60px;
+
+            background:
+                linear-gradient(135deg, #ff6b00, #ff9d00);
+
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+
+            background: white;
+            border-radius: 25px;
+            padding: 45px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, .08);
+
+        }
+
+        .section-title {
+
+            font-size: 24px;
+            font-weight: 600;
+            color: #ff6b00;
+
+            margin-bottom: 25px;
+            margin-top: 15px;
+        }
+
+        .grid-2 {
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .input-group {
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+
+            padding: 14px;
+
+            border: 2px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            transition: .3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+
+            border-color: #ff6b00;
+        }
+
+        textarea {
+
+            resize: none;
+            min-height: 120px;
+        }
+
+        .location-choice {
+
+            display: flex;
+            gap: 30px;
+
+            margin-bottom: 25px;
+        }
+
+        .location-btn {
+
+            margin-top: 15px;
+
+            padding: 12px 25px;
+
+            border: none;
+
+            background: #ff6b00;
+
+            color: white;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+        }
+
+        .submit-btn {
+
+            width: 100%;
+
+            margin-top: 40px;
+
+            border: none;
+
+            padding: 18px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(135deg, #ff6b00, #ff9d00);
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+
+            transform: translateY(-2px);
+        }
+
+        .note {
+
+            background: #fff7ed;
+
+            border-left: 5px solid #ff6b00;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            margin-bottom: 30px;
+        }
+
+        @media(max-width:768px) {
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 0 20px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    {% include 'header.html' %}
+
+    <section class="hero">
+
+
+        <h1>Register Accident Spot</h1>
+
+        <p>
+            Help make roads safer by reporting dangerous locations.
+        </p>
+
+
+    </section>
+
+    <div class="container">
+
+
+        <div class="form-card">
+
+            <div class="note">
+
+                📍 Every reported location contributes to the RoadX
+                accident heatmap and helps other drivers avoid danger.
+
+            </div>
+
+            <form method="POST" id="spotForm">
+
+                {% csrf_token %}
+
+                <div class="section-title">
+
+                    Location Information
+
+                </div>
+
+                <div class="location-choice">
+
+                    <label>
+
+                        <input type="radio" name="location_type" value="coordinates" checked>
+
+                        Enter Coordinates
+
+                    </label>
+
+                    <label>
+
+                        <input type="radio" name="location_type" value="url">
+
+                        Google Maps URL
+
+                    </label>
+
+                </div>
+
+                <div id="coordinateFields">
+
+                    <div class="grid-2">
+
+                        <div class="input-group">
+
+                            <label>Latitude</label>
+
+                            <input type="number" step="any" id="latitude" name="latitude">
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label>Longitude</label>
+
+                            <input type="number" step="any" id="longitude" name="longitude">
+
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="location-btn" onclick="getLocation()">
+
+                        Use Current Location
+
+                    </button>
+
+                </div>
+
+                <div id="urlField" style="display:none;">
+
+                    <div class="input-group">
+
+                        <label>Google Maps URL</label>
+
+                        <input type="url" id="map_url" name="map_url" placeholder="Paste Google Maps URL">
+
+                    </div>
+
+                </div>
+
+                <div class="section-title">
+
+                    Accident Details
+
+                </div>
+
+                <div class="grid-2">
+
+                    <div class="input-group">
+
+                        <label>Severity</label>
+
+                        <select name="severity">
+
+                            <option value="">Select Severity</option>
+                            <option value="Critical">Critical</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Road Condition</label>
+
+                        <select name="road_condition">
+
+                            <option value="">Select Condition</option>
+                            <option value="Potholed">Potholed</option>
+                            <option value="Construction">Construction</option>
+                            <option value="Dry">Dry</option>
+                            <option value="Muddy">Muddy</option>
+                            <option value="Flooding">Flooding</option>
+                            <option value="Wet">Wet</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Weather</label>
+
+                        <select name="weather">
+
+                            <option value="">Select Weather</option>
+                            <option value="Cloudy">Cloudy</option>
+                            <option value="Clear">Clear</option>
+                            <option value="Dust_Storm">Dust Storm</option>
+                            <option value="Heavy_Rain">Heavy Rain</option>
+                            <option value="Rain">Rain</option>
+                            <option value="Fog">Fog</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Vehicles Involved</label>
+
+                        <input type="number" min="1" name="vehicles_involved">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Injuries</label>
+
+                        <input type="number" min="0" name="injuries">
+
+                    </div>
+
+                </div>
+
+                <div class="input-group" style="margin-top:25px;">
+
+                    <label>Description</label>
+
+                    <textarea name="description"
+                        placeholder="Describe what makes this location dangerous..."></textarea>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+
+                    <i class="fas fa-triangle-exclamation"></i>
+
+                    Register Accident Spot
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+    <script>
+
+        document.querySelectorAll(
+            'input[name="location_type"]'
+        ).forEach(radio => {
+
+            radio.addEventListener("change", function () {
+
+                if (this.value === "coordinates") {
+
+                    document.getElementById("coordinateFields")
+                        .style.display = "block";
+
+                    document.getElementById("urlField")
+                        .style.display = "none";
+                }
+                else {
+
+                    document.getElementById("coordinateFields")
+                        .style.display = "none";
+
+                    document.getElementById("urlField")
+                        .style.display = "block";
+                }
+
+            });
+
+        });
+
+        function getLocation() {
+
+            navigator.geolocation.getCurrentPosition(
+
+                function (position) {
+
+                    document.getElementById("latitude").value =
+                        position.coords.latitude;
+
+                    document.getElementById("longitude").value =
+                        position.coords.longitude;
+
+                },
+
+                function (error) {
+
+                    if (error.code === 1) {
+
+                        alert(
+                            "Location permission denied."
+                        );
+                    }
+
+                }
+            );
+        }
+
+        document.getElementById("spotForm")
+            .addEventListener("submit", function (e) {
+
+                const type =
+                    document.querySelector(
+                        'input[name="location_type"]:checked'
+                    ).value;
+
+                if (type === "coordinates") {
+
+                    if (
+                        !latitude.value ||
+                        !longitude.value) {
+
+                        e.preventDefault();
+
+                        alert(
+                            "Please enter latitude and longitude."
+                        );
+
+                        return;
+                    }
+                }
+
+                if (type === "url") {
+
+                    if (
+                        document.getElementById("map_url").value === "") {
+
+                        e.preventDefault();
+
+                        alert(
+                            "Please enter Google Maps URL."
+                        );
+
+                        return;
+                    }
+                }
+
+                const requiredFields =
+                    document.querySelectorAll(
+                        "select,input[name='vehicles_involved'],input[name='injuries'],textarea"
+                    );
+
+                for (let field of requiredFields) {
+
+                    if (field.value.trim() === "") {
+
+                        e.preventDefault();
+
+                        alert(
+                            "Please fill all required fields."
+                        );
+
+                        return;
+                    }
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>

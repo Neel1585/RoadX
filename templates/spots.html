@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Accident Heatmap</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="map">
+        <form>
+            <input type="hidden" id="latitude" name="latitude">
+            <input type="hidden" id="longitude" name="longitude">
+        </form>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+    <script>
+
+        // Create map with default Ahmedabad location
+        var map = L.map('map').setView([23.0225, 72.5714], 12);
+
+        // Map tiles
+        L.tileLayer(
+            'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+            {
+                attribution: '&copy; OpenStreetMap & CARTO'
+            }
+        ).addTo(map);
+
+        // Heatmap data from Django
+        var heatData = JSON.parse('{{ heat_data|escapejs }}');
+
+        L.heatLayer(
+            heatData,
+            {
+                radius: 35,
+                blur: 25,
+                maxZoom: 17
+            }
+        ).addTo(map);
+
+        // Get current location when page loads
+        window.onload = function () {
+
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(
+
+                    // User allowed location
+                    function (position) {
+
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+
+                        // Store in hidden fields
+                        document.getElementById("latitude").value = lat;
+                        document.getElementById("longitude").value = lng;
+
+                        // Move map to user location
+                        map.setView([lat, lng], 14);
+
+                        // Add marker
+                        L.marker([lat, lng])
+                            .addTo(map)
+                            .bindPopup("Your Current Location")
+                            .openPopup();
+
+                        console.log("Location:", lat, lng);
+
+                    },
+
+                    // User denied location
+                    function (error) {
+
+                        document.getElementById("latitude").value = 23.0225;
+                        document.getElementById("longitude").value = 72.5714;
+
+                        map.setView([23.0225, 72.5714], 12);
+
+                        if (error.code === error.PERMISSION_DENIED) {
+                            alert("Location permission denied. Showing Ahmedabad.");
+                        }
+                        else {
+                            alert("Unable to fetch location. Showing Ahmedabad.");
+                        }
+
+                    }
+
+                );
+
+            } else {
+
+                document.getElementById("latitude").value = 23.0225;
+                document.getElementById("longitude").value = 72.5714;
+
+                alert("Geolocation not supported.");
+
+            }
+
+        };
+
+    </script>
+
+</body>
+
+</html>

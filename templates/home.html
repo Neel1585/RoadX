@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadX - Accident Heatmap</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            z-index: 1000;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .register-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: #ef4444;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-3px);
+            background: #dc2626;
+        }
+
+        .stats {
+            padding: 80px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            background: white;
+        }
+
+        .card {
+            background: #f8fafc;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+        }
+
+        .card h2 {
+            color: #ef4444;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #64748b;
+        }
+
+        .register-section {
+            padding: 100px 20px;
+            text-align: center;
+            background: #0f172a;
+            color: white;
+        }
+
+        .register-section h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .register-section p {
+            max-width: 800px;
+            margin: auto;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        @media(max-width:768px) {
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            z-index: 9999;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff6b00;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .navbar nav a:hover {
+            color: #ff6b00;
+        }
+
+        body {
+            margin: 0;
+            padding-top: 70px;
+            font-family: Arial, sans-serif;
+        }
+
+        .see-more-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: #ff6b00;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .see-more-btn:hover {
+            background: #e65c00;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'header.html' %}
+
+    <section class="hero">
+
+        <div id="map"></div>
+
+        <div class="overlay">
+
+            <div class="hero-content">
+
+                <h1>RoadX Accident Heatmap</h1>
+
+                <p>
+                    Identify accident-prone zones, stay alert,
+                    and help make roads safer by reporting
+                    accident hotspots in your area.
+                </p>
+
+                <a href="register_spot" class="register-btn">
+                    Register Accident Spot
+                </a>
+
+                <a href="/spots" class="see-more-btn">
+                    See More Spots →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="card">
+            <h2>1,250+</h2>
+            <p>Accident Spots Registered</p>
+        </div>
+
+        <div class="card">
+            <h2>350+</h2>
+            <p>High Risk Zones Identified</p>
+        </div>
+
+        <div class="card">
+            <h2>15+</h2>
+            <p>Cities Covered</p>
+        </div>
+
+    </section>
+
+    <section class="register-section">
+
+        <h2>Contribute To Road Safety</h2>
+
+        <p>
+            Have you witnessed an accident-prone location?
+            Help other drivers by registering the spot.
+            Your contribution can help prevent future accidents.
+        </p>
+
+        <a href="register_spot" class="register-btn">
+            Register Spot Now
+        </a>
+
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+    <script>
+
+        var map = L.map('map').setView([23.0225, 72.5714], 12);
+
+        L.tileLayer(
+            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                attribution: '© OpenStreetMap'
+            }
+        ).addTo(map);
+
+        var heatData = [
+
+            [23.0225, 72.5714, 1.0],
+            [23.0230, 72.5710, 1.0],
+            [23.0218, 72.5720, 1.0],
+            [23.0220, 72.5705, 1.0],
+            [23.0235, 72.5718, 1.0],
+
+            [23.0350, 72.5800, 0.6],
+            [23.0360, 72.5790, 0.5],
+            [23.0370, 72.5810, 0.5],
+
+            [23.0500, 72.6000, 0.2],
+            [23.0550, 72.6050, 0.2],
+
+            [23.0100, 72.5500, 0.9],
+            [23.0110, 72.5510, 0.9],
+            [23.0090, 72.5490, 0.9],
+            [23.0120, 72.5480, 0.8]
+
+        ];
+
+        L.heatLayer(
+            heatData,
+            {
+                radius: 40,
+                blur: 25,
+                maxZoom: 17
+            }
+        ).addTo(map);
+
+    </script>
+
+</body>
+
+</html>

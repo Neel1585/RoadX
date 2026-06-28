@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About RoadX</title>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 75px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 70px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+            color: #ff6b00;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #ff6b00;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, .55),
+                    rgba(0, 0, 0, .55)),
+                url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 18px 40px;
+            background: #ff6b00;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-4px);
+            background: #e85f00;
+        }
+
+        /* MISSION */
+
+        .section {
+            padding: 100px 10%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .title h2 {
+            font-size: 45px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .title p {
+            color: #64748b;
+        }
+
+        .mission {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .mission-text h3 {
+            color: #ff6b00;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .mission-text p {
+            line-height: 2;
+            color: #555;
+        }
+
+        .mission-img img {
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .15);
+        }
+
+        /* FEATURES */
+
+        .features {
+            background: white;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #fff7f1;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            transition: .4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+        }
+
+        .feature-card i {
+            font-size: 50px;
+            color: #ff6b00;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+        }
+
+        /* STATS */
+
+        .stats {
+            background:
+                linear-gradient(135deg, #ff6b00, #ff9d00);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-card h1 {
+            font-size: 60px;
+        }
+
+        .stat-card p {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        /* FUTURE */
+
+        .future-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .future-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+        }
+
+        .future-card i {
+            color: #ff6b00;
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        /* CTA */
+
+        .cta {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .cta h2 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .cta a {
+            text-decoration: none;
+            background: #ff6b00;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width:768px) {
+
+            header {
+                padding: 0 20px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .mission {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 15px;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    {% include 'header.html' %}
+
+    <section class="hero">
+
+
+        <div class="hero-content">
+
+            <h1>Building Safer Roads Through Community Intelligence</h1>
+
+            <p>
+                RoadX helps drivers identify accident-prone locations,
+                visualize risk zones through heatmaps, and contribute
+                to a safer transportation ecosystem.
+            </p>
+
+            <a href="/register_spot" class="hero-btn">
+                Report Accident Spot
+            </a>
+
+        </div>
+
+
+    </section>
+
+    <section class="section">
+
+
+        <div class="title">
+            <h2>Our Mission</h2>
+            <p>Prevent accidents before they happen.</p>
+        </div>
+
+        <div class="mission">
+
+            <div class="mission-text">
+
+                <h3>Why RoadX Exists</h3>
+
+                <p>
+                    Thousands of accidents happen every year at the same dangerous
+                    intersections, blind turns, and poorly designed road segments.
+                    RoadX enables citizens to report these locations and creates
+                    an intelligent accident heatmap that helps everyone travel safer.
+                </p>
+
+            </div>
+
+            <div class="mission-img">
+
+                <img
+                    src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1000&q=80">
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+    <section class="section features">
+
+
+        <div class="title">
+            <h2>Core Features</h2>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>Accident Heatmaps</h3>
+                <p>Visualize dangerous zones instantly.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-location-dot"></i>
+                <h3>Spot Registration</h3>
+                <p>Users can report accident-prone locations.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-triangle-exclamation"></i>
+                <h3>Risk Identification</h3>
+                <p>Highlight high-risk areas before travel.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fas fa-users"></i>
+                <h3>Community Driven</h3>
+                <p>Crowdsourced safety intelligence.</p>
+            </div>
+
+        </div>
+
+
+    </section>
+
+    <section class="section stats">
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h1>1200+</h1>
+                <p>Accident Spots</p>
+            </div>
+
+            <div class="stat-card">
+                <h1>350+</h1>
+                <p>Danger Zones</p>
+            </div>
+
+            <div class="stat-card">
+                <h1>15+</h1>
+                <p>Cities Covered</p>
+            </div>
+
+            <div class="stat-card">
+                <h1>50K+</h1>
+                <p>Safer Journeys</p>
+            </div>
+
+        </div>
+
+
+    </section>
+
+    <section class="section">
+
+
+        <div class="title">
+            <h2>Future Vision</h2>
+        </div>
+
+        <div class="future-grid">
+
+            <div class="future-card">
+                <i class="fas fa-brain"></i>
+                <h3>AI Risk Prediction</h3>
+                <p>Predict accident-prone areas before incidents occur.</p>
+            </div>
+
+            <div class="future-card">
+                <i class="fas fa-route"></i>
+                <h3>Smart Routing</h3>
+                <p>Suggest safer routes based on risk levels.</p>
+            </div>
+
+            <div class="future-card">
+                <i class="fas fa-hospital"></i>
+                <h3>Emergency Integration</h3>
+                <p>Locate nearby hospitals and emergency services.</p>
+            </div>
+
+        </div>
+
+
+    </section>
+
+    <section class="cta">
+
+
+        <h2>Join The Road Safety Movement</h2>
+
+        <p>
+            Help identify dangerous locations and make roads safer
+            for everyone.
+        </p>
+
+        <a href="/register_spot">
+            Register Accident Spot
+        </a>
+
+    </section>
+
+    <footer>
+        © 2026 RoadX | Smart Road Safety Platform
+    </footer>
+
+</body>
+
+</html>
